@@ -1,0 +1,482 @@
+@use 'variables';
+@use 'mixins';
+@use 'backgrounds';
+
+// Base Styles
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  display: grid;
+  place-items: center;
+  font-family: variables.$font-family;
+  @include backgrounds.background-patterns('mobile');
+}
+
+figure {
+  @include mixins.flex-center;
+}
+
+button {
+  font-family: inherit;
+  border: none;
+  cursor: pointer;
+}
+
+// Utility Classes
+.hidden {
+  display: none;
+}
+
+// Layout
+.main {
+  max-width: calc(100vw - 40px);
+}
+
+.hero-section {
+  text-align: center;
+
+  &__title,
+  &__description {
+    color: variables.$neutral-0;
+  }
+
+  &__title {
+    font-size: variables.$font-size-3xl;
+    font-weight: 800;
+    line-height: 110%;
+    margin-block-end: variables.$spacing-250;
+  }
+
+  &__description {
+    color: variables.$neutral-300;
+    font-size: variables.$font-size-lg;
+    font-weight: 500;
+    line-height: 120%;
+    margin-block-end: variables.$spacing-500;
+  }
+}
+
+// Components
+.brand {
+  padding: 34px 0 40px;
+
+  &__logo {
+    width: 164px;
+  }
+}
+
+.form {
+  &__input,
+  &__hint,
+  &__icon-container,
+  &__button--submit {
+    transition: all 0.2s ease-in-out;
+  }
+
+  &__label {
+    display: inline-block;
+    margin-block-end: variables.$spacing-150;
+    font-size: variables.$font-size-lg;
+    color: variables.$neutral-0;
+
+    &--file {
+      display: block;
+    }
+  }
+
+  &__hint,
+  &__helper {
+    color: variables.$neutral-300;
+  }
+
+  &__hint {
+    font-size: variables.$font-size-md;
+    text-align: center;
+    border: 1px dashed variables.$neutral-500;
+    border-radius: variables.$radius-12;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: variables.$spacing-200;
+    margin-block-start: variables.$spacing-150;
+    padding-block: variables.$spacing-200;
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  &__helper {
+    font-size: variables.$font-size-xs;
+    margin-block-start: variables.$spacing-150;
+    margin-block-end: variables.$spacing-300;
+    display: flex;
+    align-items: center;
+    gap: variables.$spacing-100;
+  }
+
+  &__input {
+    width: 100%;
+    height: 54px;
+    border: 1px solid variables.$neutral-500;
+    border-radius: variables.$radius-12;
+    margin-block-end: variables.$spacing-300;
+    padding-inline: variables.$spacing-200;
+    background: variables.$input-background;
+    color: variables.$neutral-300;
+    font-family: inherit;
+    font-size: variables.$font-size-md;
+
+    &::placeholder {
+      color: inherit;
+    }
+
+    &:focus-visible {
+      border: 2px solid variables.$neutral-500;
+    }
+
+    &--file {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border-width: 0;
+    }
+  }
+
+  &__icon-container {
+    width: 50px;
+    height: 50px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: variables.$radius-12;
+    border: 1px solid variables.$neutral-700;
+
+    &--filled {
+      overflow: hidden;
+    }
+  }
+
+  &__icon {
+    width: 30px;
+    height: 30px;
+
+    &--filled {
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  &__button {
+    font-size: variables.$font-size-xs;
+    border-radius: variables.$radius-4;
+    padding: variables.$spacing-100 variables.$spacing-150;
+    color: variables.$neutral-300;
+    background-color: variables.$button-background;
+
+    &--remove {
+      text-decoration: underline;
+    }
+
+    &--submit {
+      width: 100%;
+      font-size: variables.$font-size-lg;
+      font-weight: 800;
+      padding: variables.$spacing-200 variables.$spacing-300;
+      border-radius: variables.$radius-12;
+      background-color: variables.$orange-500;
+      color: variables.$neutral-900;
+      letter-spacing: -0.3px;
+      margin-block-end: 120px;
+    }
+
+    &:focus-visible {
+      outline: 2px solid variables.$neutral-500;
+      outline-offset: 2px;
+    }
+
+    &--submit:focus-visible {
+      outline-color: variables.$neutral-0;
+      outline-offset: 3px;
+    }
+  }
+}
+
+// Layout: Ticket Preview
+.ticket {
+  &:not(.hidden) {
+    text-align: center;
+    margin-block-end: 40vh;
+    max-width: calc(100vw - 32px);
+  }
+
+  &__container {
+    width: min(100%, 340px);
+    aspect-ratio: 340 / 160;
+    margin-inline: auto;
+    border: 2px solid transparent;
+    border-radius: variables.$radius-12;
+    background: url('/src/assets/images/pattern-ticket.svg') no-repeat center;
+    background-size: contain;
+    padding-inline: variables.$spacing-200;
+    display: grid;
+    grid-template-columns: 3fr 1fr;
+    align-items: center;
+    justify-items: end;
+  }
+
+  &__title,
+  &__event,
+  &__name {
+    color: variables.$neutral-0;
+  }
+
+  &__title {
+    font-size: variables.$font-size-3xl;
+    margin-block-end: variables.$spacing-250;
+    max-width: 90vw;
+  }
+
+  &__event,
+  &__details {
+    font-size: variables.$font-size-2xl;
+  }
+
+  &__details {
+    font-size: variables.$font-size-sm;
+  }
+
+  &__name {
+    margin-block-end: 4px;
+
+    &--gradient {
+      background: linear-gradient(
+        to right,
+        variables.$orange-500,
+        variables.$neutral-0
+      );
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+    }
+  }
+
+  &__logo {
+    margin-inline-end: 12px;
+    width: 30px;
+  }
+
+  &__event-info,
+  &__user-info {
+    display: flex;
+  }
+
+  &__event-info {
+    margin-block-end: variables.$spacing-400;
+  }
+
+  &__message {
+    color: variables.$neutral-300;
+    font-size: variables.$font-size-lg;
+    margin-block-end: variables.$spacing-800;
+    max-width: min(90vw, 800px);
+    margin-inline: auto;
+  }
+
+  &__email {
+    color: variables.$orange-500;
+  }
+
+  &__avatar {
+    width: 45px;
+    height: 45px;
+    border-radius: 6px;
+    margin-inline-end: 12px;
+  }
+
+  &__user-info--text,
+  &__event-info--text {
+    text-align: left;
+  }
+
+  &__github-info {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  &__details,
+  &__github-username {
+    color: variables.$neutral-300;
+  }
+
+  &__github-username {
+    font-size: variables.$font-size-sm;
+  }
+
+  &__number {
+    color: variables.$neutral-500;
+    writing-mode: vertical-lr;
+  }
+}
+
+// Error States
+.form__helper.error,
+.error-message:not(.hidden) {
+  color: variables.$orange-500;
+  font-size: variables.$font-size-xs;
+  margin-block-end: variables.$spacing-300;
+  display: flex;
+  align-items: center;
+  gap: variables.$spacing-100;
+}
+
+.error {
+  border-color: variables.$orange-500;
+}
+
+.icon-error {
+  filter: invert(12%) sepia(100%) saturate(5699%) hue-rotate(0deg)
+    brightness(100%) contrast(115%);
+}
+
+// Focus States
+.form__input--file:focus-visible + .form__hint,
+.form__input:focus-visible {
+  @include mixins.focus-ring(variables.$neutral-500);
+}
+
+.form__button:focus-visible {
+  @include mixins.focus-ring(variables.$neutral-500);
+}
+
+.form__button--submit:focus-visible {
+  @include mixins.focus-ring(variables.$neutral-0, 3px);
+}
+
+// Media Queries
+@media screen and (min-width: 48rem) {
+  body {
+    @include backgrounds.background-patterns('tablet');
+  }
+
+  .main {
+    max-width: calc(100vw - 64px);
+  }
+
+  .brand {
+    padding: 40px 0 60px;
+
+    &__logo {
+      width: 210px;
+    }
+  }
+
+  .hero-section {
+    max-width: calc(100vw - 250px);
+    margin: 0 auto;
+
+    &__title {
+      font-size: variables.$font-size-5xl;
+    }
+
+    &__description {
+      font-size: variables.$font-size-2xl;
+    }
+  }
+
+  .ticket {
+    margin-inline: auto;
+
+    &__container {
+      width: min(100%, 600px);
+      aspect-ratio: 600 / 280;
+      grid-template-columns: 4fr 1fr;
+      justify-items: center;
+    }
+
+    &__title {
+      font-size: variables.$font-size-5xl;
+    }
+
+    &__message {
+      font-size: variables.$font-size-2xl;
+    }
+
+    &__event {
+      font-size: variables.$font-size-4xl;
+    }
+
+    &__details {
+      font-size: variables.$font-size-md;
+    }
+
+    &__name,
+    &__number {
+      font-size: variables.$font-size-3xl;
+    }
+
+    &__github-username {
+      font-size: variables.$font-size-lg;
+    }
+  }
+}
+
+@media screen and (min-width: 64rem) {
+  .hero-section {
+    max-width: calc(100vw - 250px);
+    margin-inline: auto;
+  }
+
+  .registration-section {
+    max-width: 460px;
+    margin-inline: auto;
+  }
+
+  .ticket {
+    margin-inline: auto;
+  }
+}
+
+@media screen and (min-width: 90rem) {
+  body {
+    @include backgrounds.background-patterns('desktop');
+  }
+
+  .hero-section {
+    max-width: calc(100vw - 550px);
+  }
+}
+
+// Hover States
+@media screen and (hover: hover) {
+  input:hover,
+  button:hover {
+    cursor: pointer;
+  }
+
+  .form {
+    input:hover,
+    &__hint:hover {
+      background-color: variables.$neutral-hover;
+
+      .form__icon-container {
+        border: 1px solid variables.$neutral-500;
+      }
+    }
+
+    &__button--submit:hover {
+      background-color: variables.$orange-700;
+      box-shadow: variables.$orange-500 0px 4px 0px 0px;
+      transform: translateY(2px);
+    }
+  }
+}

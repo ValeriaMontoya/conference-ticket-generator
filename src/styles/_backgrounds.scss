@@ -1,0 +1,31 @@
+@mixin background-patterns($viewport) {
+  background-repeat: no-repeat;
+
+  @if $viewport == 'mobile' {
+    background-image: url('/src/assets/images/pattern-squiggly-line-top.svg'),
+      url('/src/assets/images/pattern-lines.svg'),
+      url('/src/assets/images/pattern-squiggly-line-bottom-mobile-tablet.svg'),
+      url('/src/assets/images/background-mobile.png');
+    background-position: top 24px right, top -280px right,
+      left -10px bottom -20px, center;
+    background-size: 28%, cover, contain, cover;
+  } @else if $viewport == 'tablet' {
+    background-image: url('/src/assets/images/pattern-squiggly-line-top.svg'),
+      url('/src/assets/images/pattern-lines.svg'),
+      url('/src/assets/images/pattern-circle.svg'),
+      url('/src/assets/images/pattern-squiggly-line-bottom-mobile-tablet.svg'),
+      url('/src/assets/images/background-tablet.png');
+    background-position: top 88px right, top -280px right, right -130px top 64%,
+      left -10px bottom, center;
+    background-size: 28%, cover, 30%, 58%, cover;
+  } @else if $viewport == 'desktop' {
+    background-image: url('/src/assets/images/pattern-squiggly-line-top.svg'),
+      url('/src/assets/images/pattern-lines.svg'),
+      url('/src/assets/images/pattern-circle.svg'),
+      url('/src/assets/images/pattern-squiggly-line-bottom-desktop.svg'),
+      url('/src/assets/images/background-desktop.png');
+    background-position: top 88px right, top -280px right, right 240px top 60%,
+      left -10px bottom, center;
+    background-size: 28%, cover, 18%, 58%, cover;
+  }
+}

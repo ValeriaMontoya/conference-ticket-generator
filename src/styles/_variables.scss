@@ -1,0 +1,61 @@
+// Colors
+$neutral-900: hsl(248, 70%, 10%);
+$neutral-700: hsl(245, 19%, 35%);
+$neutral-500: hsl(245, 15%, 58%);
+$neutral-300: hsl(252, 6%, 83%);
+$neutral-0: hsl(0, 0%, 100%);
+$neutral-hover: hsla(0, 0%, 100%, 0.2);
+$orange-700: hsl(7, 71%, 60%);
+$orange-500: hsl(7, 88%, 67%);
+$gradient: hsl(7, 86%, 67%) to hsl(0, 0%, 100%); // (text)
+$input-background: rgba(255, 255, 255, 0.08);
+$button-background: hsla(0, 0%, 100%, 0.1);
+
+// Fonts
+$font-family: 'Inconsolata', monospace;
+
+// Font sizes
+$font-size-xs: 0.75rem; // 12px
+$font-size-sm: 0.875rem; // 14px
+$font-size-base: 1rem; // 16px
+$font-size-md: 1.125rem; // 18px
+$font-size-lg: 1.25rem; // 20px
+$font-size-xl: 1.375rem; // 22px
+$font-size-2xl: 1.5rem; // 24px
+$font-size-3xl: 1.875rem; // 30px
+$font-size-4xl: 2.5rem; // 40px
+$font-size-5xl: 3.75rem; // 60px
+
+// Spacing
+$spacing-0: 0;
+$spacing-025: 2px;
+$spacing-050: 4px;
+$spacing-075: 6px;
+$spacing-100: 8px;
+$spacing-150: 12px;
+$spacing-200: 16px;
+$spacing-250: 20px;
+$spacing-300: 24px;
+$spacing-400: 32px;
+$spacing-500: 40px;
+$spacing-600: 48px;
+$spacing-800: 64px;
+$spacing-1000: 80px;
+
+// Radius
+$radius-0: 0;
+$radius-4: 4px;
+$radius-6: 6px;
+$radius-8: 8px;
+$radius-10: 10px;
+$radius-12: 12px;
+$radius-16: 16px;
+$radius-20: 20px;
+$radius-24: 24px;
+$radius-full: 50%; // 999px
+
+// Breakpoints
+// $breakpoint-small: 576px;
+// $breakpoint-medium: 768px;
+// $breakpoint-large: 992px;
+// $breakpoint-xlarge: 1200px;
