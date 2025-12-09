@@ -31,40 +31,43 @@
         <!-- Avatar Upload -->
         <label for="avatar" class="form__label form__label--file">
           Upload Avatar
-          <input type="file" class="form__input form__input--file" name="avatar" id="avatar" accept=".png, .jpg, .jpeg">
+          <input type="file" class="form__input form__input--file" name="avatar" id="avatar" accept=".png, .jpg, .jpeg"
+            aria-describedby="avatar-instruction avatar-helper">
           <span class="form__hint">
             <figure class="form__icon-container">
               <img src="/src/assets/icons/icon-upload.svg" class="form__icon" alt="Upload icon">
             </figure>
-            <p class="form__instruction">Drag and drop or click to upload</p>
+            <p class="form__instruction" id="avatar-instruction">Drag and drop or click to upload</p>
             <div>
               <button class="form__button form__button--remove hidden">Remove image</button>
               <button class="form__button form__button--change hidden">Change image</button>
             </div>
           </span>
         </label>
-        <p class="form__helper"><img src="/src/assets/icons/icon-info.svg" class="info-icon" alt="Info icon">Upload your
+        <p class="form__helper" id="avatar-helper" role="status" aria-live="polite"><img src="/src/assets/icons/icon-info.svg"
+            class="info-icon" alt="Info icon">Upload your
           photo (JPG or PNG, max size: 500KB).</p>
 
         <!-- Personal Information -->
         <div>
           <label for="full-name" class="form__label">Full Name</label>
-          <input type="text" class="form__input" name="full-name" id="full-name">
-          <p class="error-message hidden"></p>
+          <input type="text" class="form__input" name="full-name" id="full-name" aria-invalid="false"
+            aria-describedby="full-name-error">
+          <p class="error-message hidden" id="full-name-error" role="status" aria-live="assertive"></p>
         </div>
 
         <div>
           <label for="email-address" class="form__label">Email Address</label>
           <input type="email" class="form__input form__input--email" name="email-address" id="email-address"
-            placeholder="example@email.com">
-          <p class="error-message hidden"></p>
+            placeholder="example@email.com" aria-invalid="false" aria-describedby="email-address-error">
+          <p class="error-message hidden" id="email-address-error" role="status" aria-live="assertive"></p>
         </div>
 
         <div>
           <label for="github-username" class="form__label">GitHub Username</label>
           <input type="text" class="form__input" name="github-username" id="github-username"
-            placeholder="@yourusername">
-          <p class="error-message hidden"></p>
+            placeholder="@yourusername" aria-invalid="false" aria-describedby="github-username-error">
+          <p class="error-message hidden" id="github-username-error" role="status" aria-live="assertive"></p>
         </div>
 
         <button type="submit" class="form__button--submit">Generate My Ticket</button>

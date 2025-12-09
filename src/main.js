@@ -106,9 +106,14 @@ const showMissingDataError = (input, isError = true) => {
   isError ? input.classList.add('error') : input.classList.remove('error');
 };
 
+const setAriaInvalid = (input, hasError) => {
+  input.setAttribute('aria-invalid', hasError ? 'true' : 'false');
+};
+
 const updateFieldErrorState = ({ input, hasError, message = '' }) => {
   showMissingDataError(input, hasError);
   showErrorMessage(input, message, hasError);
+  setAriaInvalid(input, hasError);
 };
 
 const resetFieldStates = (...inputs) => {
@@ -197,19 +202,44 @@ const showTicket = () => {
 };
 
 // Event handlers
+const setFileInputValidity = (hasError) => {
+  fileInput.setAttribute('aria-invalid', hasError ? 'true' : 'false');
+};
+
+const validateAvatarFile = (file, { resetOnError = false } = {}) => {
+  if (!file) {
+    showHelperMessage(MESSAGES.imageRequired, true);
+    setFileInputValidity(true);
+    if (resetOnError) {
+      resetImageUpload();
+    }
+    return false;
+  }
+
+  if (!isFileSizeValid(file)) {
+    showHelperMessage(MESSAGES.fileTooLarge, true);
+    setFileInputValidity(true);
+    if (resetOnError) {
+      resetImageUpload();
+      fileInput.value = '';
+    }
+    return false;
+  }
+
+  showHelperMessage(MESSAGES.default);
+  setFileInputValidity(false);
+  return true;
+};
+
 const handleImageUpload = (event) => {
   const file = event.target.files[0];
 
-  if (file) {
-    const imageUrl = URL.createObjectURL(file);
-
-    if (isFileSizeValid(file)) {
-      showUploadedImage(imageUrl);
-      showHelperMessage(MESSAGES.default);
-    } else {
-      showHelperMessage(MESSAGES.fileTooLarge, true);
-    }
+  if (!validateAvatarFile(file, { resetOnError: true })) {
+    return;
   }
+
+  const imageUrl = URL.createObjectURL(file);
+  showUploadedImage(imageUrl);
 };
 
 const handleSubmit = (event) => {
@@ -222,7 +252,6 @@ const handleSubmit = (event) => {
   const githubUsername = formData.get('github-username');
 
   resetFieldStates(nameInput, emailInput, githubInput);
-  showHelperMessage('');
 
   const areTextFieldsValid = fieldValidations
     .map((field) =>
@@ -230,15 +259,16 @@ const handleSubmit = (event) => {
     )
     .every(Boolean);
 
-  const avatarIsValid = Boolean(avatar);
+  const avatarIsValid = validateAvatarFile(avatar);
 
   if (avatarIsValid && areTextFieldsValid) {
     updateTicket(fullName, emailAddress, githubUsername);
     showTicket();
   } else {
-    if (!avatarIsValid) {
-      showHelperMessage(MESSAGES.imageRequired, true);
-    }
+    showHelperMessage(
+      avatarIsValid ? MESSAGES.default : helperText.innerHTML,
+      !avatarIsValid && helperText.classList.contains('error')
+    );
   }
 };
 
